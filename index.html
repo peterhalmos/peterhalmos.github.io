@@ -70,7 +70,7 @@ layout: null
                 <a href="#research-interests">Research</a>
                 <a href="#publications">Publications</a>
                 <a href="#preprints">Preprints</a>
-                <a href="#notes">Notes & News</a>
+                <a href="{{ '/blog/' | relative_url }}">Blog Notes</a>
                 <a href="#talks">Talks</a>
                 <a href="#teaching">Teaching</a>
                 <a href="#other">Other</a>
@@ -95,48 +95,21 @@ layout: null
                 </p>
             </section>
 
-            <!-- Recent Notes and News -->
+            <!-- Blog Notes and News -->
 <section id="notes" class="section notes-section">
     <div class="section-heading-row">
-        <h2 class="section-title">Recent Notes &amp; News</h2>
+        <h2 class="section-title">Blog Notes &amp; News</h2>
+    </div>
+
+    <p class="section-intro">
+        Blog posts on optimal transport, machine learning,
+        information geometry, and biology.
+    </p>
+    <p>
         <a class="view-all-link" href="{{ '/blog/' | relative_url }}">
-            View all notes →
+            Browse blog notes →
         </a>
-    </div>
-
-    <div class="card-list notes-list">
-        {% for post in site.posts limit:3 %}
-        <article class="card note-card{% if forloop.first %} featured-note{% endif %}">
-            <p class="note-date">
-                {{ post.date | date: "%B %-d, %Y" }}
-            </p>
-
-            <h3 class="pub-title">
-                <a href="{{ post.url | relative_url }}">
-                    {{ post.title }}
-                </a>
-            </h3>
-
-            {% if post.subtitle %}
-            <p class="note-description">
-                {{ post.subtitle }}
-            </p>
-            {% elsif post.description %}
-            <p class="note-description">
-                {{ post.description }}
-            </p>
-            {% else %}
-            <p class="note-description">
-                {{ post.excerpt | strip_html | truncate: 180 }}
-            </p>
-            {% endif %}
-
-            <p class="note-read-more">
-                <a href="{{ post.url | relative_url }}">Read note →</a>
-            </p>
-        </article>
-        {% endfor %}
-    </div>
+    </p>
 
     <div class="news-list">
         <h3 class="news-heading">News</h3>
