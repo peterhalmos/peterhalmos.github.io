@@ -1,0 +1,9 @@
+/* Scope the draft styles to this post. */
+:root:has(.fp-post) {color-scheme:only light;background:#fff}
+body:has(.fp-post), .blog-shell:has(.fp-post), .blog-post:has(.fp-post), .fp-post,
+.fp-post figure,.fp-post figcaption,.fp-post details,.fp-post summary{background:#fff;color:#202f32}
+.fp-post figure{margin:1.5em 0}
+.fp-post img,.fp-post video{display:block;max-width:100%;height:auto;margin:auto}
+.fp-post .movie{max-width:490px;margin:1.5em auto}
+.fp-post figcaption{font-size:.9em;line-height:1.5;margin-top:.65em}
+.fp-post summary{cursor:pointer}
