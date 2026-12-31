@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "An Adiabatic Theorem for the Fokker–Planck Equation"
+title: "An Adiabatic Theorem for the Fokker-Planck Equation"
 subtitle: "Or, how fast can you move an equilibrium?"
 description: "How the spectral gap controls a Langevin sampler’s lag behind a moving equilibrium."
 ---
@@ -17,21 +17,21 @@ description: "How the spectral gap controls a Langevin sampler’s lag behind a 
 
 ## Introduction
 
-The Fokker–Planck equation is one of the most fundamental equations in statistical physics. Suppose we consider the motion of Brownian particles in a confining potential $$V$$. Their positions obey the Langevin dynamics
+The Fokker-Planck equation is one of the most fundamental equations in statistical physics. Suppose we consider the motion of Brownian particles in a confining potential $$V$$. Their positions obey the Langevin dynamics
 
 $$
 dX_u = -\nabla V(X_u)\,du + \sqrt{2D}\,dW_u.
 $$
 
-The density $$p_u$$ of particle positions evolves in physical time $$u$$ according to the Fokker–Planck equation
+The density $$p_u$$ of particle positions evolves in physical time $$u$$ according to the Fokker-Planck equation
 
 $$
 \partial_u p_u = \nabla\!\cdot(p_u\nabla V) + D\nabla^2 p_u.
 $$
 
-Here $$D$$ is the diffusion constant, which sets the strength of the noise or the diffusivity of the particles. Given enough time, the drift down the potential and the spread due to noise balance one another, and the particles sample the Boltzmann–Gibbs equilibrium density $$\rho\propto e^{-V/D}$$, for which the Fokker–Planck equation becomes stationary. Remarkably, the Fokker–Planck equation is as important to modern machine learning and sampling as it is to physics. In the Wasserstein metric, it describes steepest descent of the KL divergence $$\mathrm{KL}(p_u\|\rho)$$, scaled by the diffusion constant $$D$$. See the work of [Jordan, Kinderlehrer, and Otto (1998)](#ref-jko). This paper is a true tour de force unifying statistical physics and information theory!
+Here $$D$$ is the diffusion constant, which sets the strength of the noise or the diffusivity of the particles. Given enough time, the drift down the potential and the spread due to noise balance one another, and the particles sample the Boltzmann-Gibbs equilibrium density $$\rho\propto e^{-V/D}$$, for which the Fokker-Planck equation becomes stationary. Remarkably, the Fokker-Planck equation is as important to modern machine learning and sampling as it is to physics. In the Wasserstein metric, it describes steepest descent of the KL divergence $$\mathrm{KL}(p_u\|\rho)$$, scaled by the diffusion constant $$D$$. See the work of [Jordan, Kinderlehrer, and Otto (1998)](#ref-jko). This paper is a true tour de force unifying statistical physics and information theory!
 
-An important variant of the Fokker–Planck equation arises when the potential $$V=V_t$$ and diffusivity $$D=D_t$$ change with time. Writing $$t=t(u)$$ for the schedule, the equation becomes
+An important variant of the Fokker-Planck equation arises when the potential $$V=V_t$$ and diffusivity $$D=D_t$$ change with time. Writing $$t=t(u)$$ for the schedule, the equation becomes
 
 $$
 \partial_u p_u = \nabla\!\cdot(p_u\nabla V_t) + D_t\nabla^2 p_u,
@@ -39,9 +39,9 @@ $$
 
 giving a family of instantaneous equilibria $$\rho_t(x)\propto e^{-V_t(x)/D_t}$$ for $$0\leq t\leq T$$.
 
-In physics, such _time-inhomogeneous_ Fokker–Planck equations describe any setting where the Brownian particles experience a time-varying potential well (time-varying energy landscape) or a time-varying diffusivity (as when the temperature changes). This occurs, for instance, in the manipulation of optically trapped particles ([Martínez et al., 2016](#ref-trap)) and the quasistatic operation of microscopic heat engines ([Blickle and Bechinger, 2012](#ref-engine)). They also appear in computational applications, including [simulated annealing](#ref-sa) and [annealed Langevin sampling](#ref-ald) in score-based generative models. For the background on score matching, see [Hyvärinen](#ref-score) and [Vincent](#ref-denoising). For generative diffusion, see [Sohl-Dickstein et al.](#ref-diffusion), [Ho et al.](#ref-ddpm), and [Song et al.](#ref-sde). In our work, we focus on this setting, motivated by applications of Langevin dynamics to sampling and optimization.
+In physics, such _time-inhomogeneous_ Fokker-Planck equations describe any setting where the Brownian particles experience a time-varying potential well (time-varying energy landscape) or a time-varying diffusivity (as when the temperature changes). This occurs, for instance, in the manipulation of optically trapped particles ([Martínez et al., 2016](#ref-trap)) and the quasistatic operation of microscopic heat engines ([Blickle and Bechinger, 2012](#ref-engine)). They also appear in computational applications, including [simulated annealing](#ref-sa) and [annealed Langevin sampling](#ref-ald) in score-based generative models. For the background on score matching, see [Hyvärinen](#ref-score) and [Vincent](#ref-denoising). For generative diffusion, see [Sohl-Dickstein et al.](#ref-diffusion), [Ho et al.](#ref-ddpm), and [Song et al.](#ref-sde). In our work, we focus on this setting, motivated by applications of Langevin dynamics to sampling and optimization.
 
-In the left column below, we directly dump a Gaussian cloud into the target landscape, a double well, but only on the left side. The particles settle into the left well fairly quickly. Getting half of them across the barrier is another matter! The particles mix too slowly over the barrier between the wells, and by the end the Fokker–Planck marginal does not match the double-well equilibrium. In the right column, we give the same cloud _the same amount of time_, but start with a single well and let the wells separate underneath it. By the end, both sides are populated.
+In the left column below, we directly dump a Gaussian cloud into the target landscape, a double well, but only on the left side. The particles settle into the left well fairly quickly. Getting half of them across the barrier is another matter! The particles mix too slowly over the barrier between the wells, and by the end the Fokker-Planck marginal does not match the double-well equilibrium. In the right column, we give the same cloud _the same amount of time_, but start with a single well and let the wells separate underneath it. By the end, both sides are populated.
 
 <figure class="paper snapshots"><img src="/assets/blog/fokker-planck-adiabatic-theorem/annealed-langevin-snapshots.png" alt="Four snapshots in each of two protocols. Both start with the same Gaussian. In the fixed well the left peak dominates at the end; annealing populates both peaks."><figcaption><b>Fixed and annealed double wells.</b> On the left, most of the cloud stays in the well it started in. On the right, the two wells separate underneath it. The rust curve is the sampling density and the blue dashes show the equilibrium (Fig. 1).</figcaption></figure>
 
@@ -62,7 +62,7 @@ $$
 
 Doubling both $$V_t$$ and $$D_t$$ preserves the equilibrium and doubles the relaxation rate. This is why we focus on a second, diffusion-scaled clock, $$d\tau=D_{t(u)}\,du$$, to measure how long the diffusion has run. The schedule $$t=t(\tau)$$, meanwhile, tells us which landscape the particles see at each time. We write $$\dot t=dt/d\tau$$ for its speed.
 
-In this choice of clock, the Fokker–Planck equation for their actual density $$\mu_\tau$$ is
+In this choice of clock, the Fokker-Planck equation for their actual density $$\mu_\tau$$ is
 
 $$
 \partial_\tau\mu_\tau=\nabla^2\mu_\tau-\nabla\!\cdot(\mu_\tau S_t).
@@ -72,7 +72,7 @@ If we try substituting the equilibrium $$\mu_\tau=\rho_t$$ on the right, we see 
 
 ### The Score Hamiltonian
 
-Now, let’s take a brief aside for the connection to the Schrödinger equation that lets us give an _adiabatic_ treatment of the Fokker–Planck equation. Set $$r_t=\sqrt{\rho_t}$$ and divide the sampling density by this amplitude, $$\Psi=\mu/r_t$$.
+Now, let’s take a brief aside for the connection to the Schrödinger equation that lets us give an _adiabatic_ treatment of the Fokker-Planck equation. Set $$r_t=\sqrt{\rho_t}$$ and divide the sampling density by this amplitude, $$\Psi=\mu/r_t$$.
 
 You might ask, why the square root? For one, at equilibrium $$\mu=\rho_t$$, so we get $$\Psi=r_t$$. For two, the distance to equilibrium in these coordinates works out to
 
@@ -86,7 +86,7 @@ $$
 
 So an ordinary squared distance between amplitudes measures a recognizable statistical error between densities, given by the classic $$\chi^2$$ divergence between the sampling density and the target equilibrium.
 
-Finally, there’s a dynamical payoff. A classical transformation takes us from the Fokker–Planck equation to an imaginary-time Schrödinger equation, a heat flow generated by a self-adjoint operator on $$L^2$$. A direct calculation with $$t$$ frozen gives $$\partial_\tau\Psi=-\widehat{H}_t\Psi$$, where
+Finally, there’s a dynamical payoff. A classical transformation takes us from the Fokker-Planck equation to an imaginary-time Schrödinger equation, a heat flow generated by a self-adjoint operator on $$L^2$$. A direct calculation with $$t$$ frozen gives $$\partial_\tau\Psi=-\widehat{H}_t\Psi$$, where
 
 $$
 \begin{aligned}
@@ -96,7 +96,7 @@ $$
 \end{aligned}
 $$
 
-This classical ground-state transform gives the operator we call the **Score Hamiltonian**. For a positive equilibrium density $$\rho_t$$ with score $$S_t=\nabla\log\rho_t$$, this is the Fokker–Planck Hamiltonian, or Witten Laplacian on 0-forms, in the diffusion clock. You can check $$\widehat{H}_t r_t=0$$ from the first line. Also, if we take the inner product of the error with the ground state, we get
+This classical ground-state transform gives the operator we call the **Score Hamiltonian**. For a positive equilibrium density $$\rho_t$$ with score $$S_t=\nabla\log\rho_t$$, this is the Fokker-Planck Hamiltonian, or Witten Laplacian on 0-forms, in the diffusion clock. You can check $$\widehat{H}_t r_t=0$$ from the first line. Also, if we take the inner product of the error with the ground state, we get
 
 $$
 \langle \Psi-r_t,r_t\rangle = \int(\mu-\rho_t)\,dx = 0.
@@ -104,7 +104,7 @@ $$
 
 Thus the tracking error lives entirely above the ground state, where the heat flow damps it at a rate of at least $$\Delta_t$$, the frozen spectral gap.
 
-The second line gives us a **Score Hamiltonian** even for a non-conservative vector field $$S_t$$. This generalizes the Fokker–Planck Hamiltonian. In the paper we also introduce the **Information Hamiltonian** as a generalization to signed or even nodal amplitudes.
+The second line gives us a **Score Hamiltonian** even for a non-conservative vector field $$S_t$$. This generalizes the Fokker-Planck Hamiltonian. In the paper we also introduce the **Information Hamiltonian** as a generalization to signed or even nodal amplitudes.
 
 There’s only so much I can do in a blog post, so hopefully I’ll talk about these in a follow-up. And if I don’t, you can certainly read the [paper](#ref-paper) for details! ;)
 
@@ -118,9 +118,9 @@ $$
 
 The second term is the gauge correction from the moving frame.
 
-### An Adiabatic Theorem for Fokker–Planck
+### An Adiabatic Theorem for Fokker-Planck
 
-The target amplitude itself moves at speed $$\|\partial_\tau r_{t(\tau)}\|_2$$. Twice this speed is the **Fisher–Rao speed** of the density path,
+The target amplitude itself moves at speed $$\|\partial_\tau r_{t(\tau)}\|_2$$. Twice this speed is the **Fisher-Rao speed** of the density path,
 
 $$
 \begin{aligned}
@@ -131,7 +131,7 @@ $$
 
 Write $$E(\tau)=\sqrt{\chi^2(\mu_\tau\|\rho_{t(\tau)})}$$. The gap damps the error already present, while motion of the ground state continually introduces fresh error. Once we account for the moving-frame term, the damping rate becomes an effective gap $$\Gamma$$. At a high level, the proof in our paper reduces the evolution of the whole density to the scalar inequality $$E'\leq q-\Gamma E$$. An integrating factor then gives the result.
 
-**Fokker–Planck adiabatic theorem.** Under the hypotheses below, if the schedule keeps $$\Gamma>0$$, then
+**Fokker-Planck adiabatic theorem.** Under the hypotheses below, if the schedule keeps $$\Gamma>0$$, then
 
 $$
 \begin{aligned}
@@ -171,7 +171,7 @@ The formula for $$\widehat{H}_t$$ still makes sense for a general vector field $
 
 ### The adiabatic schedule
 
-Suppose we start in equilibrium and can tolerate a tracking error $$\eta$$. The theorem tells us how fast to run the clock. Using the expression for the Fisher–Rao speed above, it suffices to take
+Suppose we start in equilibrium and can tolerate a tracking error $$\eta$$. The theorem tells us how fast to run the clock. Using the expression for the Fisher-Rao speed above, it suffices to take
 
 $$
 |\dot t|\,\|\partial_t\log\rho_t\|_{L^2(\rho_t)}\leq\eta\,\Gamma.
@@ -214,15 +214,15 @@ For this double well, we solve the frozen equation and get $$\beta=8.01676$$. At
 
 For me, the neat aspect of the adiabatic picture as applied to the Fokker-Planck equation, much in the spirit of the classic quantum adiabatic theorem applied to the Schrödinger equation, is that it turns a question about a "hard" time-inhomogeneous process into something we can ask of a potential or operator at a single instant. For example, by freezing a potential interpolation, we may ask two things of it:
 
-**Which modes does changing the target excite?**
+_1. Which modes are excited by changing the target?_
 
-**How long does each of those modes take to relax?**
+_2. How long do the modes take to relax?_
 
 Together they predict the lag of a density cloud that is actively moving. The theorem gives us a prescription for how to change the landscape so that, starting in equilibrium, we can track $$\rho_t$$ all the way to the target $$\rho_T$$. This target may represent the double-well equilibrium, a target equilibrium for an optimization problem, a data distribution in diffusion models, and so on. If we start from some other $$\mu_0$$, the bound also tells us how quickly the initial error decays. In a future post, I hope to talk about a couple of extensions we covered in the paper, such as learned or even non-conservative scores.
 
 ## References
 
-1. <span id="ref-jko"></span>Jordan, R., Kinderlehrer, D., and Otto, F. (1998). [The Variational Formulation of the Fokker–Planck Equation](https://doi.org/10.1137/S0036141096303359). *SIAM Journal on Mathematical Analysis*.
+1. <span id="ref-jko"></span>Jordan, R., Kinderlehrer, D., and Otto, F. (1998). [The Variational Formulation of the Fokker-Planck Equation](https://doi.org/10.1137/S0036141096303359). *SIAM Journal on Mathematical Analysis*.
 2. <span id="ref-trap"></span>Martínez, I. A., et al. (2016). [Engineered swift equilibration of a Brownian particle](https://doi.org/10.1038/nphys3758). *Nature Physics*.
 3. <span id="ref-engine"></span>Blickle, V., and Bechinger, C. (2012). [Realization of a micrometre-sized stochastic heat engine](https://doi.org/10.1038/nphys2163). *Nature Physics*.
 4. <span id="ref-sa"></span>Kirkpatrick, S., Gelatt, C. D., Jr., and Vecchi, M. P. (1983). [Optimization by Simulated Annealing](https://doi.org/10.1126/science.220.4598.671). *Science*.
